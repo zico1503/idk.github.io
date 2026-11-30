@@ -16,7 +16,7 @@ Campaign progress and garden progress are saved locally in each browser. They do
 
 `community.html` uses the existing Supabase project for shared servers, channels, profiles, invites, roles, and messages. The Channels / Servers / Settings views and background color are per-browser interface preferences. Chat backgrounds are local only; they do not upload images or affect another member's view. The casual `1122` gate is public client-side code, not secure authentication. Do not post sensitive information.
 
-No Supabase schema, server, invitation, role, message, or profile data is reset by this update. No new SQL is required for the tabs, categories, or local background setting. Shared chat still depends on the existing Supabase configuration and access policies.
+No Supabase server, invitation, role, message, or profile data is reset by this update. The tabs, categories, and local background need no SQL. Warning history and the new Warn members role permission require running the additive `community/warnings-roles.sql` after the existing `setup.sql` and `upgrade.sql`.
 
 ## Run locally
 

@@ -20,7 +20,11 @@ If you ran an older Arcade Atlas chat setup, this script removes the old room ta
 
 ### Add profile, role, and message features
 
-If you already ran `setup.sql`, run [`upgrade.sql`](upgrade.sql) as a **second** SQL snippet. It is additive: it keeps your current servers and messages and adds profile fields, custom roles, reactions, pins, replies, and restricted Storage buckets for avatars and server attachments. Do not rerun `setup.sql` to get these new features.
+If you already ran `setup.sql`, run [`upgrade.sql`](upgrade.sql) as a **second** SQL snippet. It is additive: it keeps your current servers and messages and adds profile fields, custom roles, reactions, pins, replies, and restricted Storage buckets for avatars and server attachments. Do not rerun `setup.sql` to get these features.
+
+### Add warnings and the Warn members role permission
+
+Run [`warnings-roles.sql`](warnings-roles.sql) as one more SQL snippet after `upgrade.sql`. It adds a protected warning history and a `warn_members` role permission. Existing custom roles remain unchanged; the new permission defaults off for them. Built-in moderators can warn lower-ranked members. Members can read their own warnings, while authorized staff can review and resolve warnings for members below their role. Browser clients cannot insert, edit, or delete warning records directly.
 
 Uploaded profile pictures use a public avatar bucket, so anyone with an image URL can view them. Chat attachments use a private bucket and require server membership. The avatar upload limit is 2 MB; attachment uploads are limited to 5 MB and supported file types. Supabase Storage usage counts toward your project quota.
 
@@ -41,11 +45,11 @@ The publishable key is designed for browser use. Never put a `service_role` or s
 
 Open Arcade Atlas Community, enter the casual site code `1122`, then choose **Create**. The creator becomes the owner, and the server starts with `general`, `game-talk`, and `help` channels. Under **Manage**, use **Create invite** and share the generated code privately with your group. Each invite supports up to 30 joins and expires after seven days. It is only displayed once; create a new invite if it is lost.
 
-Owners can create colored custom roles, set their permission flags and order, assign them, remove members, add channels, create invites, and review/remove reported messages. Only the owner can create/edit/assign custom roles, which prevents delegated roles from granting powers above their authority. Moderators retain channel, invite, member-removal, pin, and moderation powers; custom roles can receive explicitly supported powers. Members can chat, reply, react, search, and report messages. Supabase enforces these permissions; hiding a button is only a user-interface aid.
+Owners can create colored custom roles, set their permission flags and order, assign them, remove members, add channels, create invites, and review/remove reported messages. Only the owner can create/edit/assign custom roles, which prevents delegated roles from granting powers above their authority. The additional warnings snippet gives built-in moderators warning powers and lets owners grant the Warn members permission to lower-ranked custom roles. Warning issuance and resolution are checked in Supabase against the role hierarchy. Members can chat, reply, react, search, and report messages. Supabase enforces these permissions; hiding a button is only a user-interface aid.
 
 ## Privacy and costs
 
-Messages, membership, roles, profile details, reactions, pins, reports, invite hashes, and uploaded files are stored in your Supabase project, not in the GitHub repository. Any member of a server can read that server's chat and roster. Avatar image URLs are public; private attachments are restricted to server members. Only users with the moderation permission can read reports. Supabase project administrators can access the project data. Users can delete their own messages; authorized moderators/owners can remove messages.
+Messages, membership, roles, profile details, reactions, pins, reports, warning records, invite hashes, and uploaded files are stored in your Supabase project, not in the GitHub repository. Any member of a server can read that server's chat and roster. Avatar image URLs are public; private attachments are restricted to server members. Only users with the moderation permission can read reports. Supabase project administrators can access the project data. Users can delete their own messages; authorized moderators/owners can remove messages.
 
 The website code `1122` is public and can be discovered. It is only a casual page gate. Server data is protected by membership rules, and invite codes are single-use per join, limited, expiring, and stored as hashes. This provides access control for a small friend group, not high-security private messaging. Do not share personal or sensitive information.
 
